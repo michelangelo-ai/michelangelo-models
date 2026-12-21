@@ -2,13 +2,22 @@
 
 Pluggable, community-contributed model architectures for
 [Michelangelo](https://github.com/michelangelo-ai/michelangelo) — installable
-as a standalone Python package and integrated with core Michelangelo's
-training, serving, and registry infrastructure via a plugin contract rather
-than a hard dependency in either direction.
+as a standalone Python package. The planned plugin contract connects models to
+Michelangelo's training, serving, and registry infrastructure without a hard
+dependency in either direction.
+
+## Try a model
+
+The [event transformer](src/michelangelo_models/architectures/foundation/event_transformer/)
+learns a representation of a sequence of interactions and uses it for
+next-item retrieval. Install the extra from a checkout to try the CPU example:
 
 ```bash
-pip install michelangelo-models[<family>-<arch>]
+pip install '.[foundation-event-transformer]'
 ```
+
+The model runs directly in PyTorch. The base install does not require PyTorch
+or a running Michelangelo cluster.
 
 ## Why a separate repo
 
@@ -38,7 +47,7 @@ New families are welcome; each is its own top-level directory under
 `architectures/`, not partitioned by contributing company. See
 [Contributing](#contributing) for how ownership works.
 
-## Repo structure
+## Planned plugin layout
 
 ```
 michelangelo-models/
@@ -57,9 +66,9 @@ michelangelo-models/
 └── evaluation/   # shared eval harnesses
 ```
 
-`core/interfaces.py` defines the contract every architecture implements.
-`core/registry.py` uses Python entry points so `architectures/<family>/<arch>/`
-packages self-register without `core/` ever importing them directly.
+The proposed `core/` interfaces and entry-point registry are not implemented
+yet. Architectures currently ship under `src/michelangelo_models/architectures/`
+with optional dependencies declared in the root `pyproject.toml`.
 
 ## Installing an architecture
 
