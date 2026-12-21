@@ -19,6 +19,9 @@ pip install '.[foundation-event-transformer]'
 The model runs directly in PyTorch. The base install does not require PyTorch
 or a running Michelangelo cluster.
 
+To test whether click supervision helps order retrieval, run the
+[OTTO transfer benchmark](evaluation/otto/) on a local sample.
+
 ## Why a separate repo
 
 Model architectures evolve independently of the platform that trains and

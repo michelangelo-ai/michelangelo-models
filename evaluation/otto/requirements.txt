@@ -1,0 +1,6 @@
+# Only for this experiment. Use the evaluator library without the Ray workflow.
+michelangelo==0.13.0
+numpy>=1.26,<2
+pandas>=2.1,<3
+scikit-learn>=1.5,<2
+torchmetrics>=1.3,<2
